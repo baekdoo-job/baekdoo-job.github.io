@@ -1073,7 +1073,7 @@ footer .areas a:hover{color:#fff}
       <div class="field"><label>희망 지역<span class="req">*</span></label><input class="inp" id="f_area" placeholder="예) 경남 김해시"></div>
       <div class="field"><label>통화 편한 시간</label><div class="chips" data-g="call">
         <button type="button" class="chip">오전</button><button type="button" class="chip">오후</button><button type="button" class="chip">저녁</button><button type="button" class="chip">아무 때나</button></div></div>
-      <label class="agree"><input type="checkbox" id="f_agree">개인정보 수집·이용 동의 (필수) <a href="#">보기</a></label>
+      <label class="agree"><input type="checkbox" id="f_agree">개인정보 수집·이용 및 지점 제공 동의 (필수) <a href="privacy.html" target="_blank" rel="noopener">보기</a></label>
       <div class="err" id="f_err"></div>
       <button type="button" class="btn main fc-send" id="f_send">전화 상담 신청하기</button>
       <a class="fc-call" href="tel:050714391605">바로 전화하기 ☎ 0507-1439-1605</a>
@@ -1084,7 +1084,7 @@ footer .areas a:hover{color:#fff}
 <footer><div class="wrap">
   <div class="top">
     <div>
-      <div class="lk"><a href="#">개인정보처리방침</a><a href="#">이용약관</a><a href="#branch">지점 안내</a><a href="#fc">가맹 문의</a></div>
+      <div class="lk"><a href="privacy.html">개인정보처리방침</a><a href="#branch">지점 안내</a><a href="#fc">가맹 문의</a></div>
     </div>
     <div class="cs">인력 요청 전화<b>0507-1439-1605</b></div>
   </div>
@@ -1270,7 +1270,7 @@ function render(){
       <div class="total">총 인원<b>${total()}명</b></div>
       <div class="field quickphone"><label>연락받을 휴대폰 번호<span class="req">*</span></label>
         <input class="inp" id="phone" inputmode="numeric" placeholder="010-0000-0000" value="${S.phone}"></div>
-      <label class="agree"><input type="checkbox" id="agree" ${S.agree?'checked':''}>개인정보 수집·이용 동의 (필수) <a href="#">보기</a></label>`,
+      <label class="agree"><input type="checkbox" id="agree" ${S.agree?'checked':''}>개인정보 수집·이용 및 지점 제공 동의 (필수) <a href="privacy.html" target="_blank" rel="noopener">보기</a></label>`,
       {t:`총 ${total()}명 인력 요청하기`});
     card.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const k=b.dataset.m; S.cnt[k]=Math.max(1,S.cnt[k]-1); render();});
     card.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const k=b.dataset.a; S.cnt[k]=Math.min(99,S.cnt[k]+1); render();});
@@ -1312,7 +1312,7 @@ function render(){
         <div class="field"><label>담당자<span class="req">*</span></label><input class="inp" id="person" placeholder="김○○ 소장" value="${S.person}"></div>
       </div>
       <div class="field"><label>휴대폰 번호<span class="req">*</span></label><input class="inp" id="phone" inputmode="numeric" placeholder="010-0000-0000" value="${S.phone}"></div>
-      <label class="agree"><input type="checkbox" id="agree" ${S.agree?'checked':''}>개인정보 수집·이용 동의 (필수) <a href="#">보기</a></label>`,
+      <label class="agree"><input type="checkbox" id="agree" ${S.agree?'checked':''}>개인정보 수집·이용 및 지점 제공 동의 (필수) <a href="privacy.html" target="_blank" rel="noopener">보기</a></label>`,
       {t:'인력 요청하기'});
     ['company','person'].forEach(id=>$('#'+id).oninput=e=>S[id]=e.target.value);
     $('#phone').oninput=e=>{
@@ -1405,7 +1405,7 @@ function renderWorker(){
       </div>
       <div class="field"><label>기초안전보건교육 이수증</label><div class="chips">${['있어요','없어요'].map(t=>`<button class="chip ${W.cert===t?'on':''}" data-c="${t}">${t}</button>`).join('')}</div></div>
       <div class="field"><label>현장 경험</label><div class="chips">${['처음이에요','1년 미만','1년 이상'].map(t=>`<button class="chip ${W.exp===t?'on':''}" data-e="${t}">${t}</button>`).join('')}</div></div>
-      <label class="agree"><input type="checkbox" id="wagree" ${W.agree?'checked':''}>개인정보 수집·이용 동의 (필수) <a href="#">보기</a></label>`,
+      <label class="agree"><input type="checkbox" id="wagree" ${W.agree?'checked':''}>개인정보 수집·이용 및 지점 제공 동의 (필수) <a href="privacy.html" target="_blank" rel="noopener">보기</a></label>`,
       {t:'구직 신청하기'});
     $('#wname').oninput=e=>W.name=e.target.value;
     $('#wphone').oninput=e=>{let v=e.target.value.replace(/\D/g,'').slice(0,11); if(v.length>7) v=v.replace(/(\d{3})(\d{3,4})(\d{4})/,'$1-$2-$3'); else if(v.length>3) v=v.replace(/(\d{3})(\d+)/,'$1-$2'); e.target.value=v; W.phone=v;};
