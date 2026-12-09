@@ -1146,11 +1146,27 @@ const BRANCHES = [
 ];
 const MAIN_TEL='0507-1439-1605';
 // ▼ 구글 앱스 스크립트 웹 앱 주소 (배포 후 여기에 붙여 넣기). 비어 있으면 시안 모드: 아무 데도 안 보냄
-const ENDPOINT = '';
-function sendToSheet(payload){
-  if(!ENDPOINT){ console.log('[시안 모드] 전송 안 함', payload); return; }
-  // text/plain 으로 보내야 구글 쪽에서 막히지 않음. 응답은 기다리지 않음
-  fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).catch(()=>{});
+// ▼ 요청을 받는 메이크(make.com) 웹훅 주소. 메이크가 솔라피로 문자를 보냄
+const ENDPOINT = 'https://hook.eu1.make.com/7bi2doz3g6s418hi1g8ar0zc9yrpildq';
+// 문자 문구를 여기서 만들어서 보냄 → 메이크에서는 alert_text / confirm_text 를 그대로 넣기만 하면 됨
+function sendToSheet(p){
+  if(p.website) return; // 스팸 막기 (숨은 칸)
+  let alert_text='', confirm_text='';
+  if(p.type==='franchise'){
+    alert_text = `[백두인력 가맹상담]\n이름: ${p.name}\n연락처: ${p.phone}\n희망 지역: ${p.area}\n통화: ${p.call||'-'}`;
+    confirm_text = `[백두인력] 가맹 상담 신청이 접수됐습니다. 본사에서 확인 후 전화드리겠습니다.`;
+  } else {
+    const works=(p.works||[]).map(w=>`${w.name} ${w.count}명`).join(', ');
+    const total=(p.works||[]).reduce((a,w)=>a+Number(w.count||0),0);
+    alert_text = `[백두인력 인력요청]\n지점: ${p.branch}\n날짜: ${p.date} ${p.time} (${p.period})\n작업: ${works} (총 ${total}명)\n연락처: ${p.phone}\n→ 바로 전화해서 업체명·현장 주소 확인`;
+    const who = p.branch==='잘 모르겠어요' ? '가까운 지점' : p.branch;
+    confirm_text = `[백두인력] 인력 요청이 접수됐습니다. ${who} 담당자가 확인 후 곧 연락드립니다. 문의 ${MAIN_TEL}`;
+    p.works_text=works; p.total=total; delete p.works;
+  }
+  const body=new URLSearchParams({...p, phone_digits:String(p.phone||'').replace(/\D/g,''), alert_text, confirm_text, sent_at:new Date().toLocaleString('ko-KR')});
+  if(!ENDPOINT){ console.log('[시안 모드] 전송 안 함', Object.fromEntries(body)); return; }
+  // 폼 형식으로 보냄 (브라우저 제한 없이 바로 전송, 응답은 기다리지 않음)
+  fetch(ENDPOINT,{method:'POST',mode:'no-cors',body}).catch(()=>{});
 }
 const telOf = b => (b && b.tel) ? b.tel : MAIN_TEL;
 const S = {step:1, branch:'', sel:[], cnt:{}, date:'', dateQuick:'', period:'하루', time:'07:00', end:'17:00',
