@@ -885,6 +885,10 @@ footer .areas .ag{display:flex;gap:10px;font-size:12.5px;line-height:1.6;margin-
 footer .areas .ag b{flex:none;width:104px;color:#cfd7e6}
 footer .areas .ag span{color:#7f8da8}
 @media (max-width:760px){footer .areas .ag{flex-direction:column;gap:0}}
+footer .areas{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:16px;font-size:13.5px}
+footer .areas .ah{color:#fff;font-weight:700;margin-right:4px}
+footer .areas a{color:#cfd7e6}
+footer .areas a:hover{color:#fff}
 </style>
 
 </head>
@@ -1084,11 +1088,11 @@ footer .areas .ag span{color:#7f8da8}
     </div>
     <div class="cs">인력 요청 전화<b>0507-1439-1605</b></div>
   </div>
-  <nav class="areas" aria-label="지역별 인력사무소"><h4>지역별 인력사무소</h4><div class="ag"><b>창원인력사무소</b><span>창원 잡부 · 창원 신호수 · 창원 곰방 · 창원 철거 · 창원 건설인력 · 창원 일용직 · 창원 노가다 · 창원 인력사무실 · 창원 인력사무소 추천 · 의창구 인력사무소 · 성산구 인력사무소 · 진해 인력사무소 · 김해인력 · 김해 인력사무소</span></div><div class="ag"><b>마산인력사무소</b><span>마산 잡부 · 마산 신호수 · 마산 곰방 · 마산 철거 · 마산 건설인력 · 마산 일용직 · 마산 노가다 · 마산 인력사무실 · 마산 인력사무소 추천 · 회원구 인력사무소 · 합포구 인력사무소 · 양덕동 인력사무소 · 내서 인력사무소</span></div><div class="ag"><b>부산인력사무소</b><span>부산 잡부 · 부산 신호수 · 부산 곰방 · 부산 철거 · 부산 건설인력 · 부산 일용직 · 부산 노가다 · 부산 인력사무실 · 부산 인력사무소 추천 · 강서구인력 · 강서구 인력사무소 · 명지인력 · 명지 인력사무소 · 녹산인력 · 녹산산단 인력</span></div><div class="ag"><b>울산인력사무소</b><span>울산 잡부 · 울산 신호수 · 울산 곰방 · 울산 철거 · 울산 건설인력 · 울산 일용직 · 울산 노가다 · 울산 인력사무실 · 울산 인력사무소 추천 · 울산 남구 인력 · 남구 인력사무소 · 야음동 인력사무소 · 삼산동 인력사무소</span></div><div class="ag"><b>부천인력사무소</b><span>부천 잡부 · 부천 신호수 · 부천 곰방 · 부천 철거 · 부천 건설인력 · 부천 일용직 · 부천 노가다 · 부천 인력사무실 · 부천 인력사무소 추천 · 오정구 인력사무소 · 원종동 인력사무소 · 고강동 인력사무소 · 인천 인력사무소</span></div></nav>
+  <nav class="areas" aria-label="지역별 인력사무소"><span class="ah">지역별 인력사무소</span><a href="#branch">창원</a><a href="#branch">마산</a><a href="#branch">부산 강서구</a><a href="#branch">울산 남구</a><a href="#branch">부천</a></nav>
   <div class="info">
-    <span>상호 백두인력</span><span>대표자 <em>____</em></span><span>사업자등록번호 <em>____</em></span><span>직업소개사업 등록번호 <em>____</em></span><br>
+    <span>상호 백두인력</span><span class="todo" hidden>대표자 <em>____</em></span><span class="todo" hidden>사업자등록번호 <em>____</em></span><span class="todo" hidden>직업소개사업 등록번호 <em>____</em></span><br>
     <span>본점 경남 창원시 의창구 창이대로113번길 2, 1층 101호 · 0507-1439-1605</span><span>마산 회원구점 경남 창원시 마산회원구 양덕동 2층 · 1566-1789</span><span>부산 강서구점 부산 강서구 명지새동네길2번길 17 1층 · 0507-1493-3349</span><br><span>울산 남구점 울산 남구 수암로 259-1 1층 · 010-5544-1604</span><span>부천점 경기 부천시 오정구 소사로 687 3층 · 032-721-9945</span><br>
-    <span>개인정보 보호책임자 <em>____</em></span><span>이메일 <em>____</em></span>
+    <span class="todo" hidden>개인정보 보호책임자 <em>____</em></span><span class="todo" hidden>이메일 <em>____</em></span>
   </div>
   <div class="copy">© 백두인력. All rights reserved.</div>
 </div></footer>
@@ -1349,7 +1353,7 @@ $('#worksGrid').innerHTML = WORKS.slice(0,8).map((w,i)=>`
   <div class="tx"><b>${w.k}</b><p>${w.l}</p><span class="go">이 작업 요청하기 →</span></div></button>`).join('');
 $('#branchGrid').innerHTML = BRANCHES.filter(b=>b.addr).map(b=>`
   <div class="bcard rv"><span class="tag ${b.tag==='NEW'?'new':''}">${b.tag}</span><b>${b.k}</b>
-  <p>담당 지역 · ${b.area}<br>${b.addr}</p>${b.near?`<span class="near">가는 지역 · ${b.near}</span>`:''}${b.kw?`<span class="kw">${b.kw}</span>`:''}${b.tel?`<a class="tel" href="tel:${b.tel.replace(/\D/g,'')}">☎ ${b.tel}</a>${b.tel2?`<a class="tel tel2" href="tel:${b.tel2.replace(/\D/g,'')}">📱 ${b.tel2}</a>`:''}`:`<a class="tel soon" href="tel:${MAIN_TEL.replace(/\D/g,'')}">☎ 본점 연결 ${MAIN_TEL}</a>`}
+  <p>담당 지역 · ${b.area}<br>${b.addr}</p>${b.near?`<span class="near">가는 지역 · ${b.near}</span>`:''}${b.tel?`<a class="tel" href="tel:${b.tel.replace(/\D/g,'')}">☎ ${b.tel}</a>${b.tel2?`<a class="tel tel2" href="tel:${b.tel2.replace(/\D/g,'')}">📱 ${b.tel2}</a>`:''}`:`<a class="tel soon" href="tel:${MAIN_TEL.replace(/\D/g,'')}">☎ 본점 연결 ${MAIN_TEL}</a>`}
   <div class="acts"><a href="https://map.naver.com/p/search/${encodeURIComponent(b.map||b.addr)}" target="_blank" rel="noopener">지도 보기</a><a class="p" href="#card" onclick="pickBranch('${b.k}');return false;">이 지점에 요청</a></div></div>`).join('')
  + `<div class="bcard franchise rv"><span class="tag" style="background:rgba(255,255,255,.14);color:#fff">가맹 모집</span><b>우리 지역에도<br>백두인력을</b><p>전화 상담 → 설문 →<br>본사 검토 순으로 진행됩니다.</p><div class="acts"><a href="#fc">가맹 상담 신청</a></div></div>`;
 
