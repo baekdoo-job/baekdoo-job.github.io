@@ -890,6 +890,7 @@ footer .areas .ah{color:#fff;font-weight:700;margin-right:4px}
 footer .areas a{color:#cfd7e6}
 footer .areas a:hover{color:#fff}
 .bcard .reg{display:inline-block;margin-top:6px;font-size:12.5px;color:var(--mute)}
+.fc-when{display:grid;grid-template-columns:1.2fr 1fr;gap:8px}
 </style>
 
 </head>
@@ -1072,8 +1073,9 @@ footer .areas a:hover{color:#fff}
       <div class="field"><label>이름<span class="req">*</span></label><input class="inp" id="f_name" placeholder="홍길동"></div>
       <div class="field"><label>휴대폰 번호<span class="req">*</span></label><input class="inp" id="f_phone" inputmode="numeric" placeholder="010-0000-0000"></div>
       <div class="field"><label>희망 지역<span class="req">*</span></label><input class="inp" id="f_area" placeholder="예) 경남 김해시"></div>
-      <div class="field"><label>통화 편한 시간</label><div class="chips" data-g="call">
-        <button type="button" class="chip">오전</button><button type="button" class="chip">오후</button><button type="button" class="chip">저녁</button><button type="button" class="chip">아무 때나</button></div></div>
+      <div class="field"><label>통화 원하는 날짜·시간<span class="req">*</span></label><div class="fc-when">
+        <select class="inp" id="f_day" aria-label="통화 날짜"></select>
+        <select class="inp" id="f_time" aria-label="통화 시간"></select></div></div>
       <label class="agree"><input type="checkbox" id="f_agree">개인정보 수집·이용 및 지점 제공 동의 (필수) <a href="privacy.html" target="_blank" rel="noopener">보기</a></label>
       <div class="err" id="f_err"></div>
       <button type="button" class="btn main fc-send" id="f_send">전화 상담 신청하기</button>
@@ -1440,6 +1442,11 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
   const F={};
   document.querySelectorAll('#fcForm .chips[data-g]').forEach(g=>g.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
     g.querySelectorAll('.chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); F[g.dataset.g]=c.textContent;}));
+  const W=['일','월','화','수','목','금','토'], fd=$('#f_day'), ft=$('#f_time');
+  fd.innerHTML='<option value="">날짜 선택</option>'+[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()+i);
+    const t=`${d.getMonth()+1}/${d.getDate()}(${W[d.getDay()]})`;return `<option value="${i}|${t}">${i===0?'오늘 ':i===1?'내일 ':''}${t}</option>`;}).join('');
+  const TT=[];for(let h=9;h<=20;h++){TT.push(`${String(h).padStart(2,'0')}:00`);if(h<20)TT.push(`${String(h).padStart(2,'0')}:30`);}
+  ft.innerHTML='<option value="">시간 선택</option>'+TT.map(t=>`<option>${t}</option>`).join('');
   const ph=$('#f_phone');
   ph.oninput=()=>{let v=ph.value.replace(/\D/g,'').slice(0,11); if(v.length>7) v=v.replace(/(\d{3})(\d{3,4})(\d{4})/,'$1-$2-$3'); else if(v.length>3) v=v.replace(/(\d{3})(\d+)/,'$1-$2'); ph.value=v;};
   $('#f_send').onclick=()=>{
@@ -1448,11 +1455,14 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
     if(!name) return e('이름을 적어 주세요');
     if(!/^01\d-\d{3,4}-\d{4}$/.test(phone)) return e('휴대폰 번호를 확인해 주세요');
     if(!area) return e('희망 지역을 적어 주세요');
+    if(!fd.value||!ft.value) return e('통화 원하는 날짜와 시간을 골라 주세요');
+    if(fd.value.startsWith('0|')){const n=new Date(),[hh,mm]=ft.value.split(':').map(Number);if(hh*60+mm<=n.getHours()*60+n.getMinutes()) return e('이미 지난 시간이에요. 다른 시간을 골라 주세요');}
+    F.call=`${fd.value.split('|')[1]} ${ft.value}`;
     if(!$('#f_agree').checked) return e('개인정보 수집·이용에 동의해 주세요');
     track('가맹상담신청', {area});
     sendToSheet({type:'franchise', name, phone, area, call:F.call||'', website:(document.getElementById('hp')||{}).value||''});
     $('#fcForm').innerHTML=`<div class="done"><div class="ok">✓</div><h2>상담 신청이 접수됐습니다</h2>
-      <p>${name}님, 본사에서 <b>${phone}</b>로<br>전화드리겠습니다.</p>
+      <p>${name}님, <b>${F.call}</b>에<br><b>${phone}</b>로 본사에서 전화드리겠습니다.</p>
       <p class="fc-small">상담 후 필요한 분께 설문을 따로 보내 드립니다.</p></div>`;
   };
 })();
