@@ -1111,7 +1111,7 @@ footer .areas a:hover{color:#fff}
 
 <div class="mbar" id="mbar">
   <a class="call" href="tel:050714391605" data-callpick><img src="img/icons/phone.webp" alt="">전화 문의</a>
-  <a class="req" href="#card" onclick="setMode('employer');goCard();return false;">인력 요청하기</a>
+  <a class="req" href="#card" onclick="mbarReq();return false;">인력 요청하기</a>
 </div>
 
 <input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
@@ -1196,6 +1196,14 @@ function pick(k){ // 바로가기·하는 일 카드 → 작업 골라진 채로
 }
 function pickBranch(k){ setMode('employer', true); S.branch=k; S.step = S.sel.length?3:1; render(); goCard(); }
 function goCard(){ card.scrollIntoView({behavior:'smooth',block:'center'}); }
+// 휴대폰 아래 '인력 요청하기': 작업을 골랐으면 바로 다음 단계로, 안 골랐으면 작업 고르는 곳으로
+function mbarReq(){
+  if(MODE!=='employer') setMode('employer');
+  if(S.step===1 && S.sel.length){ go(2); goCard(); return; }
+  const r=card.getBoundingClientRect(), seen=r.top<innerHeight*0.6 && r.bottom>innerHeight*0.4;
+  goCard();
+  if(S.step===1 && seen){ const e=$('#err'); if(e) e.textContent='위에서 필요한 작업을 먼저 눌러 주세요'; }
+}
 function go(n){ S.step=n; render(); }
 
 // 단계 공통 틀: 위(뒤로·진행), 질문, 내용, 아래 버튼
@@ -1225,13 +1233,13 @@ function render(){
     frame('어떤 작업이 필요하세요?','1개 이상 선택 가능',
       `<div class="tiles">${WORKS.map(w=>`
         <button class="tile ${S.sel.includes(w.k)?'on':''}" data-k="${w.k}"><span class="ic">${w.ic}</span><b>${w.k}</b><small>${w.d}</small></button>`).join('')}</div>`,
-      {t:S.sel.length?`${S.sel.join(' · ')} 선택 → 다음`:'작업을 골라 주세요', off:!S.sel.length});
+      S.sel.length?{t:`${S.sel.join(' · ')} 선택 → 다음`}:null);
     card.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
       const k=b.dataset.k;
       if(S.sel.includes(k)){S.sel=S.sel.filter(x=>x!==k); delete S.cnt[k];} else {S.sel.push(k); S.cnt[k]=1;}
       render();
     });
-    $('#next').onclick=()=>go(2);
+    if($('#next')) $('#next').onclick=()=>go(2);
   }
 
   else if(S.step===2){ // 지점 (누르면 바로 다음)
