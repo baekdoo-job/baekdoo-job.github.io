@@ -895,6 +895,23 @@ input.inp[type=date]{display:block;box-sizing:border-box;width:100%;max-width:10
 input.inp[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 input.inp[type=date]::-webkit-datetime-edit{padding:0}
 .st-in .field{min-width:0;max-width:100%}
+/* 제목 아래 바로 전화 연결 */
+.hcall{display:inline-flex;align-items:center;gap:12px;margin:0 0 26px;padding:12px 22px 12px 14px;border-radius:16px;background:#fff;border:2px solid var(--blue);color:var(--ink);text-decoration:none;box-shadow:0 8px 22px rgba(29,58,143,.12);transition:.15s}
+.hcall:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(29,58,143,.18)}
+.hcall img{width:40px;height:40px}
+.hcall .t{display:flex;flex-direction:column;line-height:1.2}
+.hcall .t small{font-size:13.5px;font-weight:700;color:var(--sub)}
+.hcall .t b{font-size:19px;color:var(--blue);font-weight:900}
+.hcall .t,.hcall .n{white-space:nowrap}
+.hcall .n{font-size:21px;font-weight:900;color:var(--blue);letter-spacing:-.3px;padding-left:12px;border-left:1.5px solid var(--line)}
+@media (max-width:760px){
+  .hcall{display:flex;margin:14px 0 4px;padding:10px 14px 10px 10px;gap:10px;border-radius:14px}
+  .hcall img{width:34px;height:34px}
+  .hcall .t{flex:1}
+  .hcall .t small{font-size:12.5px}
+  .hcall .t b{font-size:16.5px}
+  .hcall .n{font-size:16px;padding-left:10px}
+}
 </style>
 
 </head>
@@ -938,6 +955,7 @@ input.inp[type=date]::-webkit-datetime-edit{padding:0}
   <div>
     <span class="eyebrow ey2"><img src="img/icons/clock.webp" alt="">인력 요청 상시 접수</span>
     <h1 class="h1s">현장에 사람 필요할 땐<br><span class="bl">백두인력</span>에 <span class="hl1">1분 요청</span></h1>
+    <a class="hcall" href="tel:050714391605" onclick="track('바로전화',{where:'hero'})"><img src="img/icons/phone.webp" alt=""><span class="t"><small>작성이 번거로우면</small><b>바로 전화 연결</b></span><span class="n">0507-1439-1605</span></a>
     <p class="lead">작업, 지점, 인원만 차례로 고르세요.<br><b>요청한 지점 담당자가 직접 전화</b>드리고 인원 배정합니다.</p>
     <div class="trust">
       <div><span class="ic"><img src="img/icons/shield.webp" alt=""></span><b>정식 등록 업체</b><span class="ts">믿고 맡기는 곳</span></div>
